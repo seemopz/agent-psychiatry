@@ -95,13 +95,20 @@ Claude can now start the new session itself (desktop app: session tool; CLI: `cl
 user no longer copies the prompt. Keep the paste prompt as the fallback.
 
 ## Check 10 – Modes in subagent briefs
-<!-- check: subagent-modes/1 -->
+<!-- check: subagent-modes/2 -->
 
 Only if the user works in a mode (a plugin with levels such as ponytail, or an output style) and the
-files or rules dispatch subagents. Subagents don't inherit the session's mode or output style, so
-without a line in their briefs they work without it. If no rule says so, propose the rule text from
-`references/questions.md` → Block 0, question 3. If the main session's level was changed in the
-plugin's global config instead of a CLAUDE.md line, propose moving it to CLAUDE.md.
+files or rules dispatch subagents. Subagents don't inherit the session's output style, and they get a
+plugin's mode only if the plugin adds it through a `SubagentStart` hook. For each mode plugin, take
+its `installPath` from `$G/plugins/installed_plugins.json` and look for that hook in
+`hooks/hooks.json` and in the `hooks` of `.claude-plugin/plugin.json` (inline or listed files); read the script it runs.
+- **The hook adds the mode's rules:** propose no rule for this plugin. If an existing rule only
+  repeats that mode and level, propose deleting it, reason "the plugin's `SubagentStart` hook already does this".
+- **No such hook, or an output style:** without a line in their briefs, subagents work without it.
+  If no rule says so, propose the rule text from `references/questions.md` → Block 0, question 3.
+
+If the main session's level was changed in the plugin's global config instead of a CLAUDE.md line,
+propose moving it to CLAUDE.md.
 
 ## Check 11 – Status block after tasks
 <!-- check: status-block/1 -->

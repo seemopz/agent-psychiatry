@@ -260,8 +260,13 @@ def test_skill_offers_update_and_stamps_after_saving():
 
 def test_subagent_briefs_carry_the_session_mode():
     c = (REF / "checklist.md").read_text(encoding="utf-8")
-    assert "## Check 10 – Modes in subagent briefs" in c and "<!-- check: subagent-modes/1 -->" in c
+    assert "## Check 10 – Modes in subagent briefs" in c and "<!-- check: subagent-modes/2 -->" in c
     q = (REF / "questions.md").read_text(encoding="utf-8")
+    # A plugin can add its mode to subagents itself; then the rule would be a duplicate.
+    check = c.split("## Check 10")[1].split("## Check 11")[0]
+    for needle in ("`SubagentStart` hook", "installed_plugins.json", "propose no rule", "propose deleting it"):
+        assert needle in check, needle
+    assert "`SubagentStart` hook" in q.split("Rule text for answer 3")[1].split("```")[0]
     assert "Subagents don't inherit this session's mode or output style." in q
     assert "not a change to the plugin's global default" in q
     assert "run checks 1–11" in SKILL_MD.read_text(encoding="utf-8")
