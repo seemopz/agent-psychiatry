@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/seemopz/agent-therapist/compare/v0.4.0...v0.5.0) (2026-11-29)
+
+
+### Features
+
+* **agent-therapist:** flag instruction patterns that hurt Fable 5 ([#9](https://github.com/seemopz/agent-therapist/issues/9)) ([b91f307](https://github.com/seemopz/agent-therapist/commit/b91f3079a05910ac593c1f168820de129c35f9fd))
+* status block after each task ([#12](https://github.com/seemopz/agent-therapist/issues/12)) ([25136f0](https://github.com/seemopz/agent-therapist/commit/25136f03258b0171c7df725ebe0f70a8131c23ef))
+
+
+### Bug Fixes
+
+* align skills with current Claude Code, Codex and prompting docs ([#11](https://github.com/seemopz/agent-therapist/issues/11)) ([7aa83bf](https://github.com/seemopz/agent-therapist/commit/7aa83bf10fa93a2795c93ebe6b3eec7c54fa3695))
+
 ## [0.4.0](https://github.com/seemopz/agent-therapist/compare/v0.3.0...v0.4.0) (2026-11-20)
 
 
