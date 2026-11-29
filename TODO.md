@@ -8,3 +8,5 @@
   `decision: "block"`, app auto-resume) instead of only listing what the skill cannot do.
 - agent-therapist memfiles: CLAUDE.md files in directories above the project root also load at
   launch; only the root's are treated as always-loaded today.
+- Codex agent-therapist (G4): check whether a plugin or hook can pass its mode to subagents there, as
+  Claude's `SubagentStart` hooks do; until then it always recommends naming the mode in the brief.
