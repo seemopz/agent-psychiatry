@@ -77,15 +77,16 @@ CLAUDE.md line ("Use ponytail at level ultra."), not a change to the plugin's gl
 4. **Answer language** (auto from the conversation): the language of this chat (Recommended) / other
 5. **Language for code, commits, repo docs (not memory files – those are always English):** English (Recommended) / same as answers / per project
 6. **Answer length:** short, result first (Recommended) / medium / detailed. Then ask as a follow-up:
-   **Status block after each task:** three questions, handover after long tasks (Recommended – risk and
-   git state at a glance) / three questions always / none. Write the rule text below to
+   **Status block after each task:** summary and table, handover after long tasks (Recommended – risk and
+   git state at a glance) / summary and table always / none. Write the rule text below to
    `<global>/rules/summary.md`; for "always", drop its handover line.
 
 ```markdown
 - After a task that changed files or ran commands, end the answer with a status block below a `────` line. Not after plain questions. Write its labels in the answer language.
   - First line: status (✅ done · ⚠️ open · 🛑 waiting for you · ❌ failed) · risk (✅ low · 🟡 medium · 🔴 high) · git: 🌿 branch · 💾 commits · ✏️ uncommitted · ☁️ pushed / 📤 not pushed · 🔀 PR and its CI. Leave out what doesn't apply.
-  - Then answer in one or two sentences each: 🔄 What changed? ⚡ What can go wrong? 🫵 What do you have to do?
-  - After a long task (many steps, a shift, the user away), write a handover of 3–5 sentences instead: what is done, what is open, and what will surprise the user and why.
+  - Then 📝 In short: 3–5 lines of plain text with the result, clear without reading the rest. Add a short bullet list below it only when it helps, e.g. for several separate changes.
+  - Then a two-column table with an empty header and one short sentence per row, without repeating the summary: 🔄 Changed (what is different now) · ⚡ Risk (what can go wrong) · 🫵 You (what the user has to do). Leave a blank line between status line, summary and table; no other separator lines.
+  - After a long task (many steps, a shift, the user away), replace the summary and table with a handover of 3–5 sentences: what is done, what is open, and what will surprise the user and why.
   - ✅ done only when the check ran; name what was not checked. Open questions come last, each starting with ❓.
 ```
 

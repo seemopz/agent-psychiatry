@@ -105,7 +105,7 @@ part is built new and the project part is optimized.
 8. `AGENTS.md`: not loaded because a CLAUDE.md blocks it, or outdated workarounds (hook, "read AGENTS.md")
 9. Session hand-off: suggesting a new session with a ready brief
 10. Modes in subagent briefs, unless the mode's plugin already adds them with a `SubagentStart` hook
-11. Status block after tasks: status, risk and git state, then what changed, what can go wrong, what you have to do
+11. Status block after tasks: status, risk and git state, a short summary, then a table: what changed, what can go wrong, what you have to do
 
 ### Where things end up
 

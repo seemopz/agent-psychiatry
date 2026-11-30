@@ -31,7 +31,7 @@ New setup is a guided interview, not a quick rewrite of detected files. For Glob
 | ID | Topic to ask or confirm | Recommended starting point |
 |---|---|---|
 | G1 | Language of answers, code, commits and documentation | Confirm existing language rules; otherwise chat language for answers and English for authored files. |
-| G2 | Answer length and explanation level | Brief, result first; confirm whether explanations should assume beginner, intermediate or professional experience. Also ask about a closing status block after tasks: three questions with a handover after long tasks (recommended), three questions always, or none; use the text under "Status block" below. |
+| G2 | Answer length and explanation level | Brief, result first; confirm whether explanations should assume beginner, intermediate or professional experience. Also ask about a closing status block after tasks: a summary and table with a handover after long tasks (recommended), a summary and table always, or none; use the text under "Status block" below. |
 | G3 | Long chats and handoffs | Ask when to recommend a fresh chat: after substantial phases in long chats and substantial topic changes (recommended), topic changes only, or on request. Confirm whether to include a copyable handoff. Use the concrete guidance below for the selected policy; do not claim automatic context management. |
 | G4 | Delegation | Ask whether independent subagents may be used autonomously, only on request, or after asking; only where supported. If the user works in a skill-defined mode or level, recommend that subagent briefs name that skill and level; do not assume subagents inherit it. |
 | G5 | Routine autonomy | Decide separately for edits, suitable checks and local commits within a requested task. |
@@ -97,8 +97,9 @@ Suggested global instruction for G2 (drop the handover line for "always"):
 ```markdown
 - After a task that changed files or ran commands, end the answer with a status block below a `────` line. Not after plain questions. Write its labels in the answer language.
   - First line: status (✅ done · ⚠️ open · 🛑 waiting for you · ❌ failed) · risk (✅ low · 🟡 medium · 🔴 high) · git: 🌿 branch · 💾 commits · ✏️ uncommitted · ☁️ pushed / 📤 not pushed · 🔀 PR and its CI. Leave out what doesn't apply.
-  - Then answer in one or two sentences each: 🔄 What changed? ⚡ What can go wrong? 🫵 What do you have to do?
-  - After a long task (many steps, a shift, the user away), write a handover of 3–5 sentences instead: what is done, what is open, and what will surprise the user and why.
+  - Then 📝 In short: 3–5 lines of plain text with the result, clear without reading the rest. Add a short bullet list below it only when it helps, e.g. for several separate changes.
+  - Then a two-column table with an empty header and one short sentence per row, without repeating the summary: 🔄 Changed (what is different now) · ⚡ Risk (what can go wrong) · 🫵 You (what the user has to do). Leave a blank line between status line, summary and table; no other separator lines.
+  - After a long task (many steps, a shift, the user away), replace the summary and table with a handover of 3–5 sentences: what is done, what is open, and what will surprise the user and why.
   - ✅ done only when the check ran; name what was not checked. Open questions come last, each starting with ❓.
 ```
 
