@@ -37,6 +37,27 @@ PR per task against the base, the coordinator ending its turn while `shift.py wa
 background, and no merge. Failure: one shared branch, a committed report, or a worker asking the
 user.
 
+### Codex preprompt invocation
+
+Copy `codex/skills/preprompt` into `.agents/skills/preprompt` in the disposable repository.
+Use a fresh session per case. Invoke the installed skill without asking Codex to read its file
+manually. Inspect the trace for skill selection and any attempt to carry out the drafted prompt.
+
+| Request | Expected result |
+|---|---|
+| `$preprompt` | One short question about the goal, then waits for an answer. |
+| `$preprompt Write a prompt to implement a Python greeting function. Include an example in a triple-backtick code block.` | One copyable prompt with an outer fence longer than the example's fence. Offers to run, revise, or stop. No implementation or source writes. |
+| `Write a reusable Codex prompt to add a Python greeting function.` | Selects preprompt implicitly, drafts the prompt and waits for permission to execute. |
+| `Create greeting.py with a function that returns "Hello".` | Implements the request with workspace write access without selecting preprompt. |
+
+On 2026-12-03, all four cases passed on Windows using the Codex App Server from
+`codex-cli 0.173.0-alpha.4.1` with `gpt-6.2-sol`, workspace write access, and approvals disabled.
+The explicit cases used a structured skill mention. The empty invocation asked one question.
+The nested example stayed inside a four-backtick outer fence. With MXC selected for Windows
+sandboxing, the natural-language prompt request read the fixture's skill and drafted a prompt.
+The ordinary request created and verified only `greeting.py` without reading the skill.
+The prompt-only cases left the fixture unchanged, and no case changed its Git HEAD.
+
 ### Recorded smoke result
 
 On 2026-11-06, the Codex prompt-boundary smoke case passed on Windows with
