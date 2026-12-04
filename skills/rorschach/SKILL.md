@@ -1,10 +1,10 @@
 ---
-name: design-system
+name: rorschach
 description: Use when the user starts a new app or UI and wants to settle its look before coding, asks for a design system or DESIGN.md, or wants coding agents not to produce a generic "vibe-coded" interface in a new project – not for restyling an existing UI, building a single component, or slides and documents.
 argument-hint: <what you are building>
 ---
 
-# design-system
+# rorschach
 
 Settles how a product looks and reads with the user, before UI code exists, and leaves behind:
 

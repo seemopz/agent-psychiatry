@@ -15,7 +15,7 @@ def git(*args):
     return r.stdout if r.returncode == 0 else None
 
 
-stamp = git("rev-parse", "--git-path", "agent-therapist-done-check")
+stamp = git("rev-parse", "--git-path", "therapist-done-check")
 if stamp is not None:
     stamp = os.path.join(root or ".", stamp.strip())
     state = "\0".join(x or "" for x in (TEST_CMD, git("rev-parse", "HEAD"),

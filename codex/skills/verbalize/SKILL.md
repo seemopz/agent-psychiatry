@@ -1,9 +1,9 @@
 ---
-name: preprompt
-description: Write or improve a reusable Codex prompt when explicitly requested or invoked as $preprompt. Skip ordinary work requests and prompts embedded in application code.
+name: verbalize
+description: Write or improve a reusable Codex prompt when explicitly requested or invoked as $verbalize. Skip ordinary work requests and prompts embedded in application code.
 ---
 
-# preprompt for Codex
+# verbalize for Codex
 
 Use the idea supplied with the invocation or in the conversation. If no idea is available, ask one short question about the goal and wait for an answer. Turn the idea into one clear prompt in the language of the request. Ask only about missing information that would materially change the result; suggest sensible defaults. For ordinary work requests, do the work instead of turning them into prompts unless the user asks for a prompt.
 

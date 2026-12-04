@@ -1,13 +1,13 @@
-# agent-therapist
+# agent-psychiatry
 
 A Claude Code plugin and a separate set of Codex skills.
 
 | Skill | What it does |
 |---|---|
-| [**agent-therapist**](#agent-therapist-1) | builds or tidies up your Claude Code setup: `CLAUDE.md` files, `~/.claude/rules/`, hooks and permissions |
+| [**therapist**](#therapist) | builds or tidies up your Claude Code setup: `CLAUDE.md` files, `~/.claude/rules/`, hooks and permissions |
 | [**sleepless**](#sleepless) | runs a long autonomous work shift in any git repo, one session and one pull request per task |
-| [**preprompt**](#preprompt) | turns a rough idea into a finished prompt for Claude, asking only what is missing |
-| [**design-system**](#design-system) | settles a new product's look before coding: interview, `DESIGN.md`, checks (Claude only, new) |
+| [**verbalize**](#verbalize) | turns a rough idea into a finished prompt for Claude, asking only what is missing |
+| [**rorschach**](#rorschach) | settles a new product's look before coding: interview, `DESIGN.md`, checks (Claude only, new) |
 
 Made for people who want Claude Code to work well without knowing every detail of it.
 
@@ -22,19 +22,19 @@ The current Codex documentation places user skills under `~/.agents/skills`. For
 
 ```bash
 mkdir -p "$HOME/.agents/skills"
-ln -s ~/repos/agent-therapist/codex/skills/agent-therapist "$HOME/.agents/skills/agent-therapist"
-ln -s ~/repos/agent-therapist/codex/skills/sleepless "$HOME/.agents/skills/sleepless"
-ln -s ~/repos/agent-therapist/codex/skills/preprompt "$HOME/.agents/skills/preprompt"
+ln -s ~/repos/agent-psychiatry/codex/skills/therapist "$HOME/.agents/skills/therapist"
+ln -s ~/repos/agent-psychiatry/codex/skills/sleepless "$HOME/.agents/skills/sleepless"
+ln -s ~/repos/agent-psychiatry/codex/skills/verbalize "$HOME/.agents/skills/verbalize"
 ```
 
 On Windows, copy the three directories from `codex/skills/` into `%USERPROFILE%\.agents\skills\`;
 update the copies when the repo changes. Older clients may also load `.codex/skills`; use one
 installation location to avoid duplicate skills. Codex detects skill changes automatically;
 restart it if a skill does not appear. See the [official skill documentation](https://learn.chatgpt.com/docs/build-skills).
-Invoke them as `$agent-therapist`, `$sleepless`, and
-`$preprompt`, or ask for their workflows in plain language.
+Invoke them as `$therapist`, `$sleepless`, and
+`$verbalize`, or ask for their workflows in plain language.
 
-Codex's agent-therapist reviews Codex instructions and configuration, with a preview and backup
+Codex's therapist reviews Codex instructions and configuration, with a preview and backup
 before changes. A new or rebuilt setup includes a guided global/project interview in small rounds;
 existing files provide suggestions to confirm. Optimize asks only about unresolved findings.
 Its workflow does not use the Claude-specific scanner or update stamps. Codex's
@@ -45,15 +45,15 @@ Resume an interrupted session using its report in `.sleepless/reports/`. The rem
 ### Claude Code
 
 Requirements: Claude Code, `python3` (3.9 or newer, standard library only; hooks fall back to `python` where `python3` is missing or the Windows Store stub), `git`.
-`gh` is optional for agent-therapist (used read-only to detect branch protection and pull requests)
+`gh` is optional for therapist (used read-only to detect branch protection and pull requests)
 and required with write access for sleepless (it opens one pull request per task).
 
 ```bash
-git clone <repo-url> ~/repos/agent-therapist
-ln -s ~/repos/agent-therapist/skills/agent-therapist ~/.claude/skills/agent-therapist
-ln -s ~/repos/agent-therapist/skills/sleepless ~/.claude/skills/sleepless
-ln -s ~/repos/agent-therapist/skills/preprompt ~/.claude/skills/preprompt
-ln -s ~/repos/agent-therapist/skills/design-system ~/.claude/skills/design-system
+git clone <repo-url> ~/repos/agent-psychiatry
+ln -s ~/repos/agent-psychiatry/skills/therapist ~/.claude/skills/therapist
+ln -s ~/repos/agent-psychiatry/skills/sleepless ~/.claude/skills/sleepless
+ln -s ~/repos/agent-psychiatry/skills/verbalize ~/.claude/skills/verbalize
+ln -s ~/repos/agent-psychiatry/skills/rorschach ~/.claude/skills/rorschach
 ```
 
 Symlink only the skills you want. `skills/sleepless` has its own `.claude-plugin/plugin.json`, so
@@ -62,12 +62,36 @@ its symlink loads it as plugin `sleepless@skills-dir` including its hooks.
 Or load the whole plugin for one session:
 
 ```bash
-claude --plugin-dir ~/repos/agent-therapist
+claude --plugin-dir ~/repos/agent-psychiatry
 ```
 
 Use either the symlinks or the plugin, not both – otherwise every sleepless hook runs twice.
+The plugin lists its skills as `agent-psychiatry:<name>`.
 
-## agent-therapist
+## Upgrading from agent-therapist
+
+Version 1.0 renames the repo and the plugin to `agent-psychiatry`, and three skills:
+
+| Before | Now |
+|---|---|
+| `agent-therapist` | `therapist` |
+| `preprompt` | `verbalize` |
+| `design-system` | `rorschach` |
+
+1. Replace the old symlinks with the new ones from [Install](#install), or reinstall the plugin.
+2. Move your backups and "Update" state once, **before** the first run of `therapist`:
+
+   ```bash
+   mv ~/.claude/agent-therapist ~/.claude/therapist
+   mv ~/.claude/backups/agent-therapist ~/.claude/backups/therapist
+   ```
+
+   Use your own folder instead of `~/.claude` if you set `CLAUDE_CONFIG_DIR` or a home override.
+   Codex users move `~/.codex/backups/agent-therapist` to `~/.codex/backups/therapist`.
+3. Rename the environment variables `AGENT_THERAPIST_HOME` and `AGENT_THERAPIST_REPOS` to
+   `THERAPIST_HOME` and `THERAPIST_REPOS`, if you set them.
+
+## therapist
 
 Looks first, asks only what it can't detect, shows a preview of every change, and backs up before
 it writes anything.
@@ -77,7 +101,7 @@ it writes anything.
 In any Claude Code session:
 
 ```
-/agent-therapist
+/therapist
 ```
 
 or in plain words, e.g. "clean up my CLAUDE.md setup". The skill asks two questions:
@@ -88,7 +112,7 @@ or in plain words, e.g. "clean up my CLAUDE.md setup". The skill asks two questi
 | Mode | When | Result |
 |---|---|---|
 | **Build new** | nothing there yet, or you want a fresh start | short questionnaire (clickable, max 4 questions at a time) → new files |
-| **Update** | you ran agent-therapist here before | runs only the checks added since then, and all checks on files that changed since then |
+| **Update** | you ran therapist here before | runs only the checks added since then, and all checks on files that changed since then |
 | **Optimize** | files already exist | fixed checks → findings with a proposal and a reason each |
 | **Undo last change** | you don't like the result | restores the latest backup (and backs up the current state first) |
 
@@ -126,8 +150,8 @@ The conversation stays in your language.
 ### Safety
 
 - Nothing is written without a preview and your OK.
-- Backups go to `~/.claude/backups/agent-therapist/<date>/`; "Undo last change" restores them.
-- Which checks ran on which level is kept in `~/.claude/agent-therapist/state.json`, so "Update" knows what is new.
+- Backups go to `~/.claude/backups/therapist/<date>/`; "Undo last change" restores them.
+- Which checks ran on which level is kept in `~/.claude/therapist/state.json`, so "Update" knows what is new.
 - Lines may be deleted (with a reason); files are never deleted, only suggested.
 - `settings.json` is only added to, then validated. New hooks are tried once.
 - Secrets found are shown masked and never copied into new files.
@@ -194,14 +218,14 @@ reports live in `.claude/sleepless/` (git-excluded); `finish` keeps only `report
 - A worker cleans up after its test runs; `shift.py done --status done` refuses while its worktree
   has stray or uncommitted files.
 
-## preprompt
+## verbalize
 
 Turns a rough idea into one finished prompt for Claude.
 
 ### Use
 
 ```
-/preprompt a CLI that sorts photos into folders by date
+/verbalize a CLI that sorts photos into folders by date
 ```
 
 Claude asks only what the idea is missing (0–8 click-to-choose questions, each with a
@@ -211,16 +235,16 @@ recommended default), then shows the prompt as one code block, ready to copy. Af
 
 The rules the prompt follows – structure in XML tags, a reason for every constraint, no
 all-caps, a role line only when it sets a real perspective – are in
-`skills/preprompt/references/prompt-rules.md`, with links to Anthropic's docs they come from.
+`skills/verbalize/references/prompt-rules.md`, with links to Anthropic's docs they come from.
 
-## design-system
+## rorschach
 
 For the start of a project, so coding agents don't produce a generic-looking UI.
 
 ### Use
 
 ```
-/design-system a habit tracker for my phone
+/rorschach a habit tracker for my phone
 ```
 
 Claude asks about product, users and references, shows 2–3 variants of the main screen, then
@@ -233,7 +257,7 @@ check for your code follows once there is an app. Nothing is installed without a
 ```
 .claude-plugin/plugin.json       plugin metadata
 hooks/hooks.json                 sleepless hooks for the plugin install
-skills/agent-therapist/
+skills/therapist/
   SKILL.md                       the flow (steps 1–7)
   references/                    read only when a step needs them
     guide.md                     how to write a good CLAUDE.md
@@ -255,10 +279,10 @@ skills/sleepless/
   hooks/guard.py                 commands blocked during a shift
   scripts/shift.py               shift state and CLI
   templates/report.md            report skeleton
-skills/preprompt/
+skills/verbalize/
   SKILL.md                       the flow (steps 1–6)
   references/prompt-rules.md     prompt skeleton, rules, checklist, sources
-skills/design-system/
+skills/rorschach/
   SKILL.md                       the flow (steps 1–7)
   references/                    interview questions, code checks per stack
 tests/                           pytest + scenario tests
@@ -271,18 +295,18 @@ docs/                            designs, plans, German version of the guide
 uv run pytest
 ```
 
-Scenario tests run agent-therapist on copies of real repos in a temp folder, never on the originals:
+Scenario tests run therapist on copies of real repos in a temp folder, never on the originals:
 
 ```bash
 tests/sandbox.sh
 ```
 
-Then follow `tests/scenarios.md`. For test runs, `AGENT_THERAPIST_HOME` and `AGENT_THERAPIST_REPOS`
+Then follow `tests/scenarios.md`. For test runs, `THERAPIST_HOME` and `THERAPIST_REPOS`
 redirect the global folder and the repo collection into the sandbox.
 
 To try sleepless end to end, start a shift in a scratch repo with
-`python3 ~/repos/agent-therapist/skills/sleepless/scripts/shift.py start …`, then run
-`claude -p "…" --plugin-dir ~/repos/agent-therapist` there.
+`python3 ~/repos/agent-psychiatry/skills/sleepless/scripts/shift.py start …`, then run
+`claude -p "…" --plugin-dir ~/repos/agent-psychiatry` there.
 
 Tests run on Linux and Windows with Python 3.9 and 3.14; POSIX-only tests run on Linux.
 The release workflow waits for these checks before running release-please.
@@ -293,12 +317,12 @@ Never edit these versions by hand.
 
 ## Roadmap
 
-1. ✅ agent-therapist: Build new + Optimize + Undo
+1. ✅ therapist: Build new + Optimize + Undo
 2. ✅ sleepless: autonomous work shifts with hooks
-3. ✅ preprompt: turn a rough idea into a finished prompt
-4. 🧪 design-system: first draft – try it in a real new project
-5. agent-therapist: learn from past sessions – find corrections you keep typing and turn them into rules
-6. agent-therapist: GitHub steps – protect `main`, set up release-please (only with admin rights, each step confirmed)
+3. ✅ verbalize: turn a rough idea into a finished prompt
+4. 🧪 rorschach: first draft – try it in a real new project
+5. therapist: learn from past sessions – find corrections you keep typing and turn them into rules
+6. therapist: GitHub steps – protect `main`, set up release-please (only with admin rights, each step confirmed)
 7. sleepless: verify the StopFailure retry in a real rate-limited shift
 
 ## Background

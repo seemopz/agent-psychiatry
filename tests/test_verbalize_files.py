@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import re
 
-from conftest import PREPROMPT_DIR
+from conftest import VERBALIZE_DIR
 
-RULES = PREPROMPT_DIR / "references" / "prompt-rules.md"
+RULES = VERBALIZE_DIR / "references" / "prompt-rules.md"
 SKELETON_TAGS = ("context", "task", "requirements", "constraints", "examples",
                  "output_format", "success_criteria")
 
@@ -32,12 +32,12 @@ def test_rules_are_english_only():
     assert not re.search(r"[äöüÄÖÜß]", RULES.read_text(encoding="utf-8"))
 
 
-SKILL = PREPROMPT_DIR / "SKILL.md"
+SKILL = VERBALIZE_DIR / "SKILL.md"
 
 
 def test_skill_frontmatter():
     text = SKILL.read_text(encoding="utf-8")
-    assert text.startswith("---\nname: preprompt\ndescription: Use when ")
+    assert text.startswith("---\nname: verbalize\ndescription: Use when ")
     assert "\nargument-hint: <idea>\n" in text.split("\n---\n", 1)[0] + "\n"
     assert "not for ordinary tasks" in text
 

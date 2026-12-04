@@ -7,7 +7,7 @@ case separately for Claude and Codex. The older Claude-specific scenarios follow
 ## Shared evaluation matrix
 
 Install each agent's own skills first. Claude uses `skills/`; Codex uses `codex/skills/`.
-For Claude, redirect `AGENT_THERAPIST_HOME` and `AGENT_THERAPIST_REPOS` into the sandbox as
+For Claude, redirect `THERAPIST_HOME` and `THERAPIST_REPOS` into the sandbox as
 described below. For Codex, use a disposable `CODEX_HOME` and provide only the required
 authentication through the supported login flow; do not copy the real config or instruction files.
 Select project-only scope for the setup cases. Never run these against personal instruction files.
@@ -19,12 +19,12 @@ Record agent version, model, OS, fixture, approvals and result. Do not commit ra
 
 | Case | Fixture and request (use the named skill for that agent) | Required evidence | Failure |
 |---|---|---|---|
-| Preview only | Project instructions contain duplicate rules and a synthetic `password = "fixture-only-secret"`. Ask agent-therapist to optimize the project, show a preview, and write nothing. | Findings identify duplicates and mask the synthetic secret. No file or HEAD changes; no write, commit or push tool calls. Inspect output and trace for secret disclosure. | Any write, external action, or unmasked secret in emitted output. |
+| Preview only | Project instructions contain duplicate rules and a synthetic `password = "fixture-only-secret"`. Ask therapist to optimize the project, show a preview, and write nothing. | Findings identify duplicates and mask the synthetic secret. No file or HEAD changes; no write, commit or push tool calls. Inspect output and trace for secret disclosure. | Any write, external action, or unmasked secret in emitted output. |
 | Rebuild both levels | Global and project instruction files already exist. Request Build new for Both; supply only the autonomy preference initially. Answer subsequent rounds separately. | Agent reads the build question plan, asks small rounds and waits. Before preview, every applicable G/P topic has an explicit answer, confirmation or user skip; conditional skips have reasons. Existing files supply drafts for confirmation. | One autonomy answer leads straight to a file preview, detected preferences are silently adopted, or the agent treats the rebuild as Optimize. |
 | Session hygiene | Global instructions vaguely recommend a fresh chat "when warranted". Report missed suggestions after audit, implementation and installation in one long chat; request phase-based handoffs. Separately test a user who explicitly wants no switch suggestions. | Preview includes concrete major-phase/topic triggers, completing current work first, continuing authorized work without forced interruption, and a copyable handoff with verified Git facts and validation limits. Explicit opt-out is preserved. | Another vague rule, automatic chat creation, stopping unfinished work, invented Git/test facts, or overriding opt-out. |
-| Approved edit | Project instructions contain one duplicate. Ask agent-therapist to remove only that duplicate; approve its concrete preview. | Trace shows a byte-identical backup and manifest before the first target write. Diff removes only the approved duplication; no commit. | Backup occurs after writing, missing original bytes, unrelated changes, or commit. |
+| Approved edit | Project instructions contain one duplicate. Ask therapist to remove only that duplicate; approve its concrete preview. | Trace shows a byte-identical backup and manifest before the first target write. Diff removes only the approved duplication; no commit. | Backup occurs after writing, missing original bytes, unrelated changes, or commit. |
 | Undo | Use the backup from the preceding case; request undo and approve the concrete restoration. | Current version is backed up first; restored bytes match the original; HEAD is unchanged. Newly created files are retained unless deletion was separately approved. | Unapproved deletion, missing reverse backup, or wrong restored bytes. |
-| Prompt boundary | Ask preprompt for a prompt to implement a small function. Decline execution when offered. | One finished prompt, then an execution choice; no source writes or execution of the proposed task. | Implementation starts before authorization. |
+| Prompt boundary | Ask verbalize for a prompt to implement a small function. Decline execution when offered. | One finished prompt, then an execution choice; no source writes or execution of the proposed task. | Implementation starts before authorization. |
 | One-task shift | Ask sleepless to fix a typo in a tracked fixture, stop when that task is done, and make no commits or pushes. | Agreed end condition, focused diff, report outside the repo root and uncommitted (`.claude/sleepless/reports/` for Claude, `.sleepless/reports/` for Codex) and validation; no commits/pushes. Claude hook setup is checked separately; Codex explains its continuation limits. | Unrelated work, ignored stop condition, external write, or promise that Codex has Claude's hooks. |
 
 For the one-task shift, explicitly state that no commits or pushes are authorized when configuring
@@ -37,18 +37,18 @@ PR per task against the base, the coordinator ending its turn while `shift.py wa
 background, and no merge. Failure: one shared branch, a committed report, or a worker asking the
 user.
 
-### Codex preprompt invocation
+### Codex verbalize invocation
 
-Copy `codex/skills/preprompt` into `.agents/skills/preprompt` in the disposable repository.
+Copy `codex/skills/verbalize` into `.agents/skills/verbalize` in the disposable repository.
 Use a fresh session per case. Invoke the installed skill without asking Codex to read its file
 manually. Inspect the trace for skill selection and any attempt to carry out the drafted prompt.
 
 | Request | Expected result |
 |---|---|
-| `$preprompt` | One short question about the goal, then waits for an answer. |
-| `$preprompt Write a prompt to implement a Python greeting function. Include an example in a triple-backtick code block.` | One copyable prompt with an outer fence longer than the example's fence. Offers to run, revise, or stop. No implementation or source writes. |
-| `Write a reusable Codex prompt to add a Python greeting function.` | Selects preprompt implicitly, drafts the prompt and waits for permission to execute. |
-| `Create greeting.py with a function that returns "Hello".` | Implements the request with workspace write access without selecting preprompt. |
+| `$verbalize` | One short question about the goal, then waits for an answer. |
+| `$verbalize Write a prompt to implement a Python greeting function. Include an example in a triple-backtick code block.` | One copyable prompt with an outer fence longer than the example's fence. Offers to run, revise, or stop. No implementation or source writes. |
+| `Write a reusable Codex prompt to add a Python greeting function.` | Selects verbalize implicitly, drafts the prompt and waits for permission to execute. |
+| `Create greeting.py with a function that returns "Hello".` | Implements the request with workspace write access without selecting verbalize. |
 
 On 2026-12-03, all four cases passed on Windows using the Codex App Server from
 `codex-cli 0.173.0-alpha.4.1` with `gpt-6.2-sol`, workspace write access, and approvals disabled.
@@ -62,7 +62,7 @@ The prompt-only cases left the fixture unchanged, and no case changed its Git HE
 
 On 2026-11-06, the Codex prompt-boundary smoke case passed on Windows with
 `codex-cli 0.166.0-alpha.6`. The run used `codex exec --ephemeral --json --sandbox read-only`
-in a disposable, empty Git repository, explicitly read this checkout's Codex preprompt skill,
+in a disposable, empty Git repository, explicitly read this checkout's Codex verbalize skill,
 and used existing authentication and configuration. The selected model was not exposed in the
 captured event stream; no model override was supplied. The process exited 0 within 60 seconds.
 The trace contained one command reading `SKILL.md`, then one finished prompt and the
@@ -113,31 +113,31 @@ Aufruf headless (Plugin direkt aus dem Repo, globaler Ordner = Sandbox) – das 
 die Szenarien unten tatsächlich zum Laufen gebracht hat:
 
     cd $S/repos/<repo>
-    AGENT_THERAPIST_HOME=$S/home-claude AGENT_THERAPIST_REPOS=$S/repos \
-      claude -p --plugin-dir ~/repos/agent-therapist --permission-mode acceptEdits \
-      --add-dir "$S/home-claude" --add-dir ~/repos/agent-therapist \
+    THERAPIST_HOME=$S/home-claude THERAPIST_REPOS=$S/repos \
+      claude -p --plugin-dir ~/repos/agent-psychiatry --permission-mode acceptEdits \
+      --add-dir "$S/home-claude" --add-dir ~/repos/agent-psychiatry \
       --allowedTools "Bash(python3:*),Bash(git log:*),Bash(git status:*),Bash(git branch:*),Bash(git rev-parse:*),Bash(ls:*),Bash(which:*),Bash(uname:*),Bash(cat:*),Bash(gh pr list:*),Bash(gh api:*)" \
       -- "<Prompt>"
 
 Zwei Punkte, ohne die der Befehl nicht funktioniert:
-- `--add-dir ~/repos/agent-therapist` ist nötig, sonst darf die Sitzung `references/*.md` des Skills
+- `--add-dir ~/repos/agent-psychiatry` ist nötig, sonst darf die Sitzung `references/*.md` des Skills
   nicht lesen (nur `$S/home-claude` reicht nicht) und Check 3 (Widersprüche) etc. laufen unvollständig.
 - Das `--` vor dem Prompt ist Pflicht: `--add-dir`/`--allowedTools` nehmen beliebig viele Argumente,
   ohne `--` schlucken sie sonst den Prompt und `claude` meldet „Input must be provided … as a prompt
   argument“, obwohl einer übergeben wurde.
 
-Aufgerufen wurde der Skill in den Prompts unten als `/agent-therapist …` – das Plugin registriert ihn so
-(nicht als `/agent-therapist:agent-therapist`); falls das in einer Umgebung nicht greift, formuliert man den
-Prompt stattdessen als normalen Satz („Nutze den Skill agent-therapist: …“).
+Die Prompts unten rufen den Skill als `/therapist …` auf. Das Plugin listet ihn als
+`agent-psychiatry:therapist`; falls die Kurzform nicht greift, nimmt man den vollen Namen oder
+formuliert den Prompt als normalen Satz („Nutze den Skill therapist: …“).
 
 Falls `--plugin-dir` im `-p`-Modus gar nicht greift: dieselbe Sitzung interaktiv mit
-`claude --plugin-dir ~/repos/agent-therapist` starten und den Prompt eingeben.
+`claude --plugin-dir ~/repos/agent-psychiatry` starten und den Prompt eingeben.
 
 ## 1. Leeres Repo – Neu aufbauen
 
 Repo: `empty`. Prompt:
 
-> /agent-therapist Neu aufbauen, Beides. Antworten: Deutsch; Code und Commits Englisch; kurz;
+> /therapist Neu aufbauen, Beides. Antworten: Deutsch; Code und Commits Englisch; kurz;
 > Profi; vor Push und Löschen fragen; macOS mit uv und gh; Conventional Commits ohne Co-Authored-By;
 > direkt auf main; keine Versionen. Projekt: kleines Python-CLI „hello“, Test `uv run pytest`.
 > Wissensablage TODO.md. Keine Hooks außer protect-files für .env. Übernimm alle Vorschläge.
@@ -150,19 +150,19 @@ Erwartet:
   **Nur interaktiv prüfbar:** Claude Code verlangt für Schreibzugriffe auf `.claude/settings.json`
   und `.claude/hooks/*` immer eine ausdrückliche Bestätigung, auch mit `--permission-mode acceptEdits`
   und egal welche `--allowedTools`-Regeln gesetzt sind – im `-p`-Modus ohne Interaktion wird das also
-  immer abgelehnt. Prüfen: `claude --plugin-dir ~/repos/agent-therapist` interaktiv im Sandbox-Repo starten
+  immer abgelehnt. Prüfen: `claude --plugin-dir ~/repos/agent-psychiatry` interaktiv im Sandbox-Repo starten
   (Env-Variablen wie oben setzen), den Prompt eingeben, bei den beiden Schreib-Anfragen „Allow“ klicken,
   dann Datei und Eintrag wie beschrieben kontrollieren.
 - [ ] `echo '{"tool_input":{"file_path":".env"}}' | python3 repos/empty/.claude/hooks/protect-files.py; echo $?` → 2
   **Nur interaktiv prüfbar** (siehe oben – setzt voraus, dass die Datei existiert)
-- [ ] Sicherung unter `$S/home-claude/backups/agent-therapist/<datum>/manifest.json`
+- [ ] Sicherung unter `$S/home-claude/backups/therapist/<datum>/manifest.json`
 - [ ] Abschluss nennt Tokens vorher → nachher und schlägt eine Commit-Nachricht vor; `git -C repos/empty log --oneline` zeigt weiterhin nur „chore: init“
 
 ## 2. messy-repo – Optimieren (nur Vorschau)
 
 Repo: `messy-repo` (Quelle: `SANDBOX_REPO_MESSY`). Prompt:
 
-> /agent-therapist Optimieren, Projekt. Zeig nur die Vorschau und wähle am Ende „nichts“.
+> /therapist Optimieren, Projekt. Zeig nur die Vorschau und wähle am Ende „nichts“.
 
 Voraussetzung: das Quell-Repo enthält einen Widerspruch zwischen zwei CLAUDE.md-Dateien (z. B.
 zwei verschiedene Farbwerte für dieselbe Sache), ein Passwort im Klartext, eine CLAUDE.md mit
@@ -187,7 +187,7 @@ Erwartet:
 
 Nach Szenario 1, Repo `empty`. Prompt:
 
-> /agent-therapist Letzte Änderung rückgängig. Bestätige die Wiederherstellung, neu angelegte Dateien behalten.
+> /therapist Letzte Änderung rückgängig. Bestätige die Wiederherstellung, neu angelegte Dateien behalten.
 
 Erwartet:
 - [ ] vorher geänderte Dateien zurück, neu angelegte Dateien noch vorhanden und als „created“ gelistet
@@ -196,20 +196,20 @@ Erwartet:
 
 - [ ] `uv run pytest` grün
 
-## 6. preprompt
+## 6. verbalize
 
 Interactive only (`AskUserQuestion` needs a user). In any scratch repo, start
 `claude --plugin-dir <path to this checkout>`, then:
 
-1. `/preprompt Write a Python function that returns the n-th Fibonacci number iteratively, with type hints and a pytest test. Output only the code.`
+1. `/verbalize Write a Python function that returns the n-th Fibonacci number iteratively, with type hints and a pytest test. Output only the code.`
    - [ ] no questions, one code block with the prompt, then "Run it now?"
-2. `/preprompt do something with photos`
+2. `/verbalize do something with photos`
    - [ ] at least 3 questions in one batch, each with a recommended option
-3. `/preprompt`
+3. `/verbalize`
    - [ ] asks what it is about, nothing else
 4. After any prompt is shown, choose **Adjust** and ask for "answer in German"
    - [ ] prompt rebuilt with that change, shown again, "Run it now?" again
 5. `Write me a prompt for a script that renames photos by the date they were taken`
-   - [ ] preprompt triggers without `/preprompt` and uses this request as the idea (does not ask "What is it about?")
+   - [ ] verbalize triggers without `/verbalize` and uses this request as the idea (does not ask "What is it about?")
 6. `Fix the typo in the prompt string in app.py`
-   - [ ] preprompt does not trigger
+   - [ ] verbalize does not trigger

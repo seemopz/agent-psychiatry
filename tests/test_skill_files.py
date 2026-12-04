@@ -7,7 +7,7 @@ from conftest import ROOT, SKILL_DIR
 
 def test_plugin_manifest_is_valid_json():
     data = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
-    assert data["name"] == "agent-therapist"
+    assert data["name"] == "agent-psychiatry"
     assert data["skills"] == "./skills/"
 
 
@@ -92,7 +92,7 @@ def _frontmatter(text: str) -> dict:
 
 def test_skill_frontmatter():
     fm = _frontmatter(SKILL_MD.read_text(encoding="utf-8"))
-    assert fm["name"] == "agent-therapist"
+    assert fm["name"] == "therapist"
     assert fm["description"].startswith("Use when")
     assert len(fm["description"]) <= 1024
 
@@ -112,7 +112,7 @@ def test_skill_links_resolve():
 def test_skill_stays_short_and_has_safety_rules():
     text = SKILL_MD.read_text(encoding="utf-8")
     assert len(text.splitlines()) < 250
-    for phrase in ["AGENT_THERAPIST_HOME", "backups/agent-therapist", "never commit", "Keep as is",
+    for phrase in ["THERAPIST_HOME", "backups/therapist", "never commit", "Keep as is",
                    "never delete", "json.tool"]:
         assert phrase in text, phrase
     assert "corrections.py" not in text  # stage 2
@@ -147,7 +147,7 @@ def test_skill_safety_names_exceptions():
     assert "--remove-created" in text
     assert "second explicit OK" in text
     collapsed = " ".join(text.split())
-    assert "backups under `$G/backups/agent-therapist` may contain secrets" in collapsed
+    assert "backups under `$G/backups/therapist` may contain secrets" in collapsed
 
 
 def test_skill_mentions_safety_backup_on_undo():
@@ -183,7 +183,7 @@ def test_skill_requires_reasons_to_be_checkable():
 
 def test_skill_step7_lists_followups_for_repo_sourced_rules():
     text = SKILL_MD.read_text(encoding="utf-8")
-    assert "agent-therapist does not" in text
+    assert "therapist does not" in text
     assert "edit other repos" in text
     step7 = text.split("## Step 7")[1]
     assert "repo/file:line" in step7

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Back up files before agent-therapist writes them, and restore the latest backup."""
+"""Back up files before therapist writes them, and restore the latest backup."""
 from __future__ import annotations
 
 import argparse

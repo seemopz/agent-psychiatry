@@ -103,7 +103,7 @@ def test_levels_are_stamped_separately(tmp_path):
     g, p = _setup(tmp_path)
     save(g, p, checks(CHECKLIST_V1), version="0.2.0", now=T1)
     assert diff(g, None, checks(CHECKLIST_V1)) == {"stamped": False}
-    state = json.loads((g / "agent-therapist" / "state.json").read_text(encoding="utf-8"))
+    state = json.loads((g / "therapist" / "state.json").read_text(encoding="utf-8"))
     assert list(state) == [f"project:{p}"]
 
 

@@ -46,7 +46,7 @@ sys.exit(0)
 The `[ ! -f … ] ||` guard means a missing script is silently skipped instead of blocking every tool call
 with exit 2. Global install: put the script under `<global>/hooks/protect-files.py` and replace
 `$CLAUDE_PROJECT_DIR/.claude/hooks` with `$HOME/.claude/hooks` (or your resolved global dir, e.g.
-`$AGENT_THERAPIST_HOME/hooks`) in both the guard and the command, in the global `settings.json`.
+`$THERAPIST_HOME/hooks`) in both the guard and the command, in the global `settings.json`.
 
 Try: `echo '{"tool_input":{"file_path":".env"}}' | python3 .claude/hooks/protect-files.py; echo $?` → `2`
 
@@ -174,7 +174,7 @@ def git(*args):
     return r.stdout if r.returncode == 0 else None
 
 
-stamp = git("rev-parse", "--git-path", "agent-therapist-done-check")
+stamp = git("rev-parse", "--git-path", "therapist-done-check")
 if stamp is not None:
     stamp = os.path.join(root or ".", stamp.strip())
     state = "\0".join(x or "" for x in (TEST_CMD, git("rev-parse", "HEAD"),

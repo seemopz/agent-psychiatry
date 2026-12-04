@@ -14,9 +14,9 @@ Show the table: `python3 $SKILL/scripts/tokens.py --global $G $P`. Point out the
 The baseline JSON is saved in step 6; after saving (step 7): `python3 $SKILL/scripts/tokens.py --global $G --baseline $BACKUP/tokens-before.json $P`.
 
 ## Check 2 – Duplicate rules across repos → move to global
-<!-- check: duplicates/1 -->
+<!-- check: duplicates/2 -->
 
-Read (never write) the top-level CLAUDE.md of every repo in `${AGENT_THERAPIST_REPOS:-$HOME/repos}`.
+Read (never write) the top-level CLAUDE.md of every repo in `${THERAPIST_REPOS:-$HOME/repos}`.
 For every rule you consider moving, count the exact number of repos it appears in and name them with file:line,
 e.g. "found in 2 repos: repo-a/CLAUDE.md:12, repo-b/CLAUDE.md:5". Never write a rounded
 number or "3+" – always the exact count and the repo list.
