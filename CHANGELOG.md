@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.0](https://github.com/seemopz/agent-therapist/compare/v0.5.0...v0.6.0) (2026-12-04)
+
+
+### Features
+
+* **agent-therapist:** add a summary and table to the status block ([#15](https://github.com/seemopz/agent-therapist/issues/15)) ([52e668e](https://github.com/seemopz/agent-therapist/commit/52e668e244cac9ddff0f31fedf0275468e139e75))
+* **design-system:** add skill that settles a product's design before coding ([#16](https://github.com/seemopz/agent-therapist/issues/16)) ([855ec3a](https://github.com/seemopz/agent-therapist/commit/855ec3a4a169fcbc372c44e9d6f54389610f263e))
+
+
+### Bug Fixes
+
+* **agent-therapist:** skip subagent mode rule when a plugin hook adds it ([#13](https://github.com/seemopz/agent-therapist/issues/13)) ([2df929a](https://github.com/seemopz/agent-therapist/commit/2df929a2f4aacc5f5c90610903c5d5e97b0e96d3))
+* **preprompt:** improve Codex invocation and formatting ([579bb40](https://github.com/seemopz/agent-therapist/commit/579bb40e9a07ba28863682ec18b16a74944f9e6f))
+
 ## [0.5.0](https://github.com/seemopz/agent-therapist/compare/v0.4.0...v0.5.0) (2026-11-29)
 
 
