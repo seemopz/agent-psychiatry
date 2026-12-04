@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = ROOT / "skills" / "agent-therapist"
+SKILL_DIR = ROOT / "skills" / "therapist"
 SLEEPLESS_DIR = ROOT / "skills" / "sleepless"
-PREPROMPT_DIR = ROOT / "skills" / "preprompt"
-DESIGN_SYSTEM_DIR = ROOT / "skills" / "design-system"
+VERBALIZE_DIR = ROOT / "skills" / "verbalize"
+RORSCHACH_DIR = ROOT / "skills" / "rorschach"
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
 sys.path.insert(0, str(SLEEPLESS_DIR / "scripts"))
 sys.path.insert(0, str(SLEEPLESS_DIR / "hooks"))

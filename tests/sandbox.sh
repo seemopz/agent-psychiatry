@@ -10,9 +10,9 @@
 # temp directory, and an already-existing target must carry our marker file — otherwise refuse.
 set -euo pipefail
 
-MARKER=".agent-therapist-sandbox"
+MARKER=".agent-psychiatry-sandbox"
 
-TARGET="${1:-${TMPDIR:-/tmp}/agent-therapist-sandbox}"
+TARGET="${1:-${TMPDIR:-/tmp}/agent-psychiatry-sandbox}"
 TARGET="${TARGET%/}"
 
 PARENT="$(dirname "$TARGET")"
@@ -37,7 +37,7 @@ if [ "$allowed" -ne 1 ]; then
 fi
 
 if [ -e "$RESOLVED" ] && [ ! -f "$RESOLVED/$MARKER" ]; then
-  echo "refusing: existing target is not an agent-therapist sandbox (missing $MARKER): $RESOLVED" >&2
+  echo "refusing: existing target is not an agent-psychiatry sandbox (missing $MARKER): $RESOLVED" >&2
   exit 1
 fi
 

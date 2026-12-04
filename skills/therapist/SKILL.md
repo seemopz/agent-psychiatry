@@ -1,9 +1,9 @@
 ---
-name: agent-therapist
-description: Use when the user wants to set up, rebuild, clean up, audit or shorten their Claude Code setup – CLAUDE.md files, ~/.claude/rules, hooks or permissions – or asks why Claude ignores their CLAUDE.md, or types /agent-therapist.
+name: therapist
+description: Use when the user wants to set up, rebuild, clean up, audit or shorten their Claude Code setup – CLAUDE.md files, ~/.claude/rules, hooks or permissions – or asks why Claude ignores their CLAUDE.md, or types /therapist.
 ---
 
-# agent-therapist
+# therapist
 
 Builds a new Claude Code setup from a short questionnaire, or optimizes an existing one with a
 fixed set of checks. Result: short, consistent files; must-rules as hooks; details in `docs/`.
@@ -14,13 +14,13 @@ line the first time, the user may not be technical.
 ## Paths
 
 - `$SKILL` – this skill's directory.
-- `$G` – global dir: `${AGENT_THERAPIST_HOME:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}`. Resolve once with Bash.
+- `$G` – global dir: `${THERAPIST_HOME:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}`. Resolve once with Bash.
 - `$P` – project dir: the git root of the current directory (`git rev-parse --show-toplevel`) – nothing
   else. If that fails (no git root) and scope includes Project, ask the user for the project folder;
   never fall back to the current directory or to `$HOME` as `$P`. For scope Global, `$P` is unused –
   omit it from every `tokens.py`/`scan.py` call below.
-- `$REPOS` – other repos, read-only: `${AGENT_THERAPIST_REPOS:-$HOME/repos}`.
-- `$BACKUP` – created in step 6 under `$G/backups/agent-therapist/`.
+- `$REPOS` – other repos, read-only: `${THERAPIST_REPOS:-$HOME/repos}`.
+- `$BACKUP` – created in step 6 under `$G/backups/therapist/`.
 
 Bash calls don't share shell state with each other: resolve `$SKILL`, `$G` and `$P` once, then
 substitute their absolute paths literally into every command below instead of writing the variable
@@ -48,11 +48,11 @@ wherever `$BACKUP` appears next.
 - No write without a preview and the user's OK.
 - Back up before writing (step 6). Offer "Undo last change" in the start menu.
 - Delete lines only with a reason; never delete files – only suggest it. Exception: "Undo last change"
-  with `--remove-created` deletes files, but only ones agent-therapist itself created, and only after a
+  with `--remove-created` deletes files, but only ones therapist itself created, and only after a
   second explicit OK.
 - `settings.json`: only add, then validate with `python3 -m json.tool`.
 - Never copy a found secret into any file, message or preview; show it masked. Exception: backups
-  under `$G/backups/agent-therapist` may contain secrets copied from the original files – expected, and
+  under `$G/backups/therapist` may contain secrets copied from the original files – expected, and
   stays local only, never shown or copied anywhere else.
 - Other repos: read only. Only touch `$G` and `$P`.
 - never commit. At the end suggest a commit message only.
@@ -61,7 +61,7 @@ wherever `$BACKUP` appears next.
 ## Step 1 – Start
 
 First run `python3 $SKILL/scripts/stamp.py diff --global $G --project $P` (omit `--project $P` if there
-is no git root). It reports per level whether agent-therapist ran there before (`stamped`) and what is
+is no git root). It reports per level whether therapist ran there before (`stamped`) and what is
 new since: `new_checks`, `updated_checks`, `changed_files`, `added_files`, `removed_files`.
 
 Ask **What?** (Update / Optimize / Build new / Undo last change) and **Where?** (Both (Recommended
@@ -84,10 +84,10 @@ empty, so I'll build it fresh; the project gets optimized." Patterns found in ot
 Check 2) may be used as **preselected** answers in that questionnaire that the user still confirms –
 never write them straight into `$G` without going through the questionnaire.
 
-**Undo last change:** `python3 $SKILL/scripts/backup.py restore --root $G/backups/agent-therapist --dry-run`,
+**Undo last change:** `python3 $SKILL/scripts/backup.py restore --root $G/backups/therapist --dry-run`,
 show the list, ask for OK, then run it without `--dry-run`. Before overwriting anything, this itself
 saves a fresh "safety backup" of the current files (printed as `safety_backup` in the JSON output) –
-so the undo can be undone too. Files created by agent-therapist are listed separately; remove them only
+so the undo can be undone too. Files created by therapist are listed separately; remove them only
 after a second explicit OK (`--remove-created`). Then stop.
 
 ## Step 2 – Look
@@ -186,7 +186,7 @@ apply / skip. Nothing is written before this answer.
 ## Step 6 – Save
 
 1. Backup of every file that will be written or created:
-   `python3 $SKILL/scripts/backup.py save --root $G/backups/agent-therapist <files…>` → prints `$BACKUP`.
+   `python3 $SKILL/scripts/backup.py save --root $G/backups/therapist <files…>` → prints `$BACKUP`.
    Also save the token baseline (omit `$P` for scope Global, run before writing):
    `python3 $SKILL/scripts/tokens.py --global $G --json $P > $BACKUP/tokens-before.json`.
 2. Write the files.
@@ -199,7 +199,7 @@ apply / skip. Nothing is written before this answer.
    `python3 $SKILL/scripts/stamp.py save --global $G --level global --level project --project $P`
    (pass only the levels that ran). Also do this when the user answered "nothing" in step 5 – declined
    findings then don't come back through Update, only through Optimize. The stamp lives in
-   `$G/agent-therapist/state.json`; it is internal state, not a user file, so it needs no preview.
+   `$G/therapist/state.json`; it is internal state, not a user file, so it needs no preview.
 
 ## Step 7 – Finish
 
@@ -207,9 +207,9 @@ Show in ≤ 10 lines:
 
 - what changed (files, number of lines deleted / moved / new)
 - tokens before → after (omit `$P` for scope Global): `python3 $SKILL/scripts/tokens.py --global $G --baseline $BACKUP/tokens-before.json $P`
-- where the backup is, and that "Undo last change" in `/agent-therapist` restores it
-- that "Update" in `/agent-therapist` later checks only what is new since today
+- where the backup is, and that "Undo last change" in `/therapist` restores it
+- that "Update" in `/therapist` later checks only what is new since today
 - if any rule moved to or was added in global because it was found in other repos (Check 2): list
-  where it still appears there (repo/file:line + a short quote), with the note "agent-therapist does not
-  edit other repos; remove these with `/agent-therapist` → Optimize in that repo."
+  where it still appears there (repo/file:line + a short quote), with the note "therapist does not
+  edit other repos; remove these with `/therapist` → Optimize in that repo."
 - a suggested commit message for the project repo (Conventional Commits if the repo uses them) – do not commit.

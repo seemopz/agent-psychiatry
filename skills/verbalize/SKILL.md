@@ -1,10 +1,10 @@
 ---
-name: preprompt
-description: Use when the user types /preprompt or asks Claude to write, build or improve a prompt for Claude ("write me a prompt for …", "turn this into a good prompt") – not for ordinary tasks that merely mention prompts, session handover prompts, or prompts embedded in code (system prompts in an app).
+name: verbalize
+description: Use when the user types /verbalize or asks Claude to write, build or improve a prompt for Claude ("write me a prompt for …", "turn this into a good prompt") – not for ordinary tasks that merely mention prompts, session handover prompts, or prompts embedded in code (system prompts in an app).
 argument-hint: <idea>
 ---
 
-# preprompt
+# verbalize
 
 Turns a rough idea into one finished prompt for Claude. Ask only what is missing, build the
 prompt from `references/prompt-rules.md`, show it, then offer to run it.
@@ -13,7 +13,7 @@ Talk to the user in their language. Keep messages short.
 
 ## 1. Get the idea
 
-The idea is the text after `/preprompt` (Claude Code appends it as `ARGUMENTS:` at the end of
+The idea is the text after `/verbalize` (Claude Code appends it as `ARGUMENTS:` at the end of
 this skill), or else the request that triggered this skill. Only if neither contains an idea,
 ask "What is it about?" in the user's language and wait for the answer.
 

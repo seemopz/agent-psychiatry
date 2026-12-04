@@ -2,16 +2,16 @@ from __future__ import annotations
 
 import re
 
-from conftest import DESIGN_SYSTEM_DIR
+from conftest import RORSCHACH_DIR
 
-SKILL = DESIGN_SYSTEM_DIR / "SKILL.md"
-QUESTIONS = DESIGN_SYSTEM_DIR / "references" / "questions.md"
-ENFORCEMENT = DESIGN_SYSTEM_DIR / "references" / "enforcement.md"
+SKILL = RORSCHACH_DIR / "SKILL.md"
+QUESTIONS = RORSCHACH_DIR / "references" / "questions.md"
+ENFORCEMENT = RORSCHACH_DIR / "references" / "enforcement.md"
 
 
 def test_skill_frontmatter():
     text = SKILL.read_text(encoding="utf-8")
-    assert text.startswith("---\nname: design-system\ndescription: Use when ")
+    assert text.startswith("---\nname: rorschach\ndescription: Use when ")
     assert "not for" in text.split("\n---\n", 1)[0]
 
 
@@ -19,7 +19,7 @@ def test_skill_links_resolve():
     refs = set(re.findall(r"references/[\w.-]+\.md", SKILL.read_text(encoding="utf-8")))
     assert refs == {"references/questions.md", "references/enforcement.md"}
     for ref in refs:
-        assert (DESIGN_SYSTEM_DIR / ref).is_file(), ref
+        assert (RORSCHACH_DIR / ref).is_file(), ref
 
 
 def test_skill_flow_key_steps():

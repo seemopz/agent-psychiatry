@@ -31,7 +31,7 @@ def plugin_version() -> str | None:
 
 
 def _state_file(g: Path) -> Path:
-    return g / "agent-therapist" / "state.json"
+    return g / "therapist" / "state.json"
 
 
 def _key(p: Path | None) -> str:
@@ -39,7 +39,7 @@ def _key(p: Path | None) -> str:
 
 
 def level_files(g: Path, p: Path | None) -> list[Path]:
-    """Files agent-therapist manages on one level. settings.local.json is left out on purpose:
+    """Files therapist manages on one level. settings.local.json is left out on purpose:
     it changes whenever the user approves a permission prompt."""
     if p is None:
         files = [m.path for m in discover([], g)]
