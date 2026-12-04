@@ -1,12 +1,13 @@
 # agent-therapist
 
-A Claude Code plugin and a separate set of Codex skills with three workflows:
+A Claude Code plugin and a separate set of Codex skills.
 
 | Skill | What it does |
 |---|---|
 | [**agent-therapist**](#agent-therapist-1) | builds or tidies up your Claude Code setup: `CLAUDE.md` files, `~/.claude/rules/`, hooks and permissions |
 | [**sleepless**](#sleepless) | runs a long autonomous work shift in any git repo, one session and one pull request per task |
 | [**preprompt**](#preprompt) | turns a rough idea into a finished prompt for Claude, asking only what is missing |
+| [**design-system**](#design-system) | settles a new product's look before coding: interview, `DESIGN.md`, checks (Claude only, new) |
 
 Made for people who want Claude Code to work well without knowing every detail of it.
 
@@ -52,6 +53,7 @@ git clone <repo-url> ~/repos/agent-therapist
 ln -s ~/repos/agent-therapist/skills/agent-therapist ~/.claude/skills/agent-therapist
 ln -s ~/repos/agent-therapist/skills/sleepless ~/.claude/skills/sleepless
 ln -s ~/repos/agent-therapist/skills/preprompt ~/.claude/skills/preprompt
+ln -s ~/repos/agent-therapist/skills/design-system ~/.claude/skills/design-system
 ```
 
 Symlink only the skills you want. `skills/sleepless` has its own `.claude-plugin/plugin.json`, so
@@ -211,6 +213,21 @@ The rules the prompt follows – structure in XML tags, a reason for every const
 all-caps, a role line only when it sets a real perspective – are in
 `skills/preprompt/references/prompt-rules.md`, with links to Anthropic's docs they come from.
 
+## design-system
+
+For the start of a project, so coding agents don't produce a generic-looking UI.
+
+### Use
+
+```
+/design-system a habit tracker for my phone
+```
+
+Claude asks about product, users and references, shows 2–3 variants of the main screen, then
+writes `DESIGN.md` (Google's alpha [format](https://github.com/google-labs-code/design.md):
+tokens plus reasons) and points your agent instructions to it. It checks the file right away; the
+check for your code follows once there is an app. Nothing is installed without asking. Not for restyling an existing UI.
+
 ## Layout
 
 ```
@@ -241,6 +258,9 @@ skills/sleepless/
 skills/preprompt/
   SKILL.md                       the flow (steps 1–6)
   references/prompt-rules.md     prompt skeleton, rules, checklist, sources
+skills/design-system/
+  SKILL.md                       the flow (steps 1–7)
+  references/                    interview questions, code checks per stack
 tests/                           pytest + scenario tests
 docs/                            designs, plans, German version of the guide
 ```
@@ -276,9 +296,10 @@ Never edit these versions by hand.
 1. ✅ agent-therapist: Build new + Optimize + Undo
 2. ✅ sleepless: autonomous work shifts with hooks
 3. ✅ preprompt: turn a rough idea into a finished prompt
-4. agent-therapist: learn from past sessions – find corrections you keep typing and turn them into rules
-5. agent-therapist: GitHub steps – protect `main`, set up release-please (only with admin rights, each step confirmed)
-6. sleepless: verify the StopFailure retry in a real rate-limited shift
+4. 🧪 design-system: first draft – try it in a real new project
+5. agent-therapist: learn from past sessions – find corrections you keep typing and turn them into rules
+6. agent-therapist: GitHub steps – protect `main`, set up release-please (only with admin rights, each step confirmed)
+7. sleepless: verify the StopFailure retry in a real rate-limited shift
 
 ## Background
 

@@ -10,3 +10,6 @@
   launch; only the root's are treated as always-loaded today.
 - Codex agent-therapist (G4): check whether a plugin or hook can pass its mode to subagents there, as
   Claude's `SubagentStart` hooks do; until then it always recommends naming the mode in the brief.
+- design-system: try it in a real new project; `npx @google/design.md lint` and the linter setups
+  in `references/enforcement.md` have never been run.
+- design-system: decide whether it gets a Codex version.
