@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.0](https://github.com/seemopz/agent-psychiatry/compare/v0.6.0...v1.0.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* skill, plugin, data folder and environment variable names changed.
+
+### Features
+
+* rename the repo to agent-psychiatry and its skills ([#17](https://github.com/seemopz/agent-psychiatry/issues/17)) ([bc059c8](https://github.com/seemopz/agent-psychiatry/commit/bc059c8f0f3da8a51e3e392d80a2cf307447d6b8))
+
 ## [0.6.0](https://github.com/seemopz/agent-therapist/compare/v0.5.0...v0.6.0) (2026-12-04)
 
 
